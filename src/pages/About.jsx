@@ -1,184 +1,203 @@
 function About() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
+    <div className="about-page">
 
-      <div className="mx-auto max-w-5xl">
+      <div className="container py-5">
 
         {/* Header */}
-        <div className="rounded-3xl bg-slate-900 p-8 text-white shadow-sm md:p-12">
+        <div className="text-center mb-5">
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-300">
+          <span className="badge bg-primary px-3 py-2">
+            ABOUT FLOWSENSE
+          </span>
+
+          <h1 className="display-6 fw-bold mt-3">
             🌧️ FlowSense
-          </div>
-
-          <h1 className="mt-5 text-4xl font-black sm:text-5xl">
-            Hyperlocal Urban Flood Intelligence
           </h1>
 
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-            FlowSense is an interactive prototype that connects
-            rainfall conditions, citizen observations and location
-            intelligence to identify where urban rainfall may become
-            a flooding problem.
+          <p className="lead text-muted">
+            Hyperlocal Urban Flood Intelligence
           </p>
 
-          <p className="mt-6 text-xl font-semibold text-blue-300">
-            “Don't just predict rain. Predict where rain becomes a problem.”
+          <p className="text-muted mx-auto about-intro">
+            Don't just predict rain.
+            Predict where rain becomes a problem.
           </p>
 
         </div>
 
-        {/* How it works */}
-        <div className="mt-8 rounded-2xl bg-white p-6 shadow-sm md:p-8">
 
-          <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-            System Concept
-          </p>
+        {/* About */}
+        <div className="row g-4">
 
-          <h2 className="mt-1 text-2xl font-bold text-slate-900">
-            How FlowSense Works
-          </h2>
+          <div className="col-lg-7">
 
-          <div className="mt-7 grid gap-5 md:grid-cols-4">
+            <div className="section-card h-100">
 
-            <div className="rounded-xl bg-blue-50 p-5">
-              <p className="text-2xl">🌧️</p>
-              <h3 className="mt-3 font-bold">
-                Rainfall
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                The prototype simulates changing rainfall conditions.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-indigo-50 p-5">
-              <p className="text-2xl">👥</p>
-              <h3 className="mt-3 font-bold">
-                Citizen Reports
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                Users can report water accumulation and flooding.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-yellow-50 p-5">
-              <p className="text-2xl">🧠</p>
-              <h3 className="mt-3 font-bold">
-                Risk Engine
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                Explainable weighted scoring combines available
-                flood signals.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-green-50 p-5">
-              <p className="text-2xl">🛣️</p>
-              <h3 className="mt-3 font-bold">
-                Safer Routes
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                Users can compare route flood exposure.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        {/* SDG alignment */}
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
-            <div className="text-3xl">
-              🏙️
-            </div>
-
-            <h2 className="mt-3 text-xl font-bold text-slate-900">
-              SDG 11 — Sustainable Cities and Communities
-            </h2>
-
-            <p className="mt-3 leading-7 text-slate-500">
-              FlowSense supports safer and more resilient urban
-              environments by identifying flood-prone areas and
-              helping people make safer travel decisions.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
-            <div className="text-3xl">
-              🌍
-            </div>
-
-            <h2 className="mt-3 text-xl font-bold text-slate-900">
-              SDG 13 — Climate Action
-            </h2>
-
-            <p className="mt-3 leading-7 text-slate-500">
-              The project demonstrates how communities can respond
-              to climate-related rainfall and urban flooding through
-              accessible digital intelligence.
-            </p>
-          </div>
-
-        </div>
-
-        {/* Technology */}
-        <div className="mt-8 rounded-2xl bg-white p-6 shadow-sm md:p-8">
-
-          <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-            Technology
-          </p>
-
-          <h2 className="mt-1 text-2xl font-bold text-slate-900">
-            Built With
-          </h2>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-
-            {[
-              "React",
-              "JavaScript",
-              "Tailwind CSS",
-              "React Router",
-              "React Leaflet",
-              "OpenStreetMap",
-              "localStorage",
-            ].map((technology) => (
-              <span
-                key={technology}
-                className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700"
-              >
-                {technology}
+              <span className="small text-primary fw-bold">
+                PROJECT OVERVIEW
               </span>
-            ))}
+
+              <h3 className="fw-bold mt-2">
+                What is FlowSense?
+              </h3>
+
+              <p className="text-muted mt-3">
+                FlowSense is an interactive React prototype
+                designed to identify where rainfall may become
+                a real urban flooding problem.
+              </p>
+
+              <p className="text-muted">
+                It combines simulated rainfall conditions
+                with citizen-generated flood reports and
+                converts them into simple risk categories.
+              </p>
+
+              <div className="p-3 bg-light rounded mt-4">
+
+                <strong>
+                  Core idea
+                </strong>
+
+                <p className="mb-0 mt-1 text-muted">
+                  Rainfall + Citizen Reports → Risk →
+                  Safer Decision
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div className="col-lg-5">
+
+            <div className="section-card h-100">
+
+              <span className="small text-primary fw-bold">
+                TECHNOLOGY
+              </span>
+
+              <h3 className="fw-bold mt-2">
+                Simple Stack
+              </h3>
+
+              <div className="d-flex flex-wrap gap-2 mt-4">
+
+                <span className="badge bg-primary px-3 py-2">
+                  React
+                </span>
+
+                <span className="badge bg-dark px-3 py-2">
+                  JavaScript
+                </span>
+
+                <span className="badge bg-info text-dark px-3 py-2">
+                  Bootstrap
+                </span>
+
+                <span className="badge bg-secondary px-3 py-2">
+                  CSS
+                </span>
+
+                <span className="badge bg-success px-3 py-2">
+                  localStorage
+                </span>
+
+              </div>
+
+              <p className="small text-muted mt-4">
+                No external APIs or database are required
+                for this academic prototype.
+              </p>
+
+            </div>
 
           </div>
 
         </div>
 
-        {/* Prototype note */}
-        <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-6">
 
-          <p className="font-bold text-blue-900">
-            Prototype Scope
-          </p>
+        {/* SDGs */}
+        <div className="row g-4 mt-1">
 
-          <p className="mt-2 text-sm leading-7 text-blue-800">
-            FlowSense is an academic prototype. Rainfall values,
-            routes and citizen reports are simulated or stored
-            locally in the browser. The architecture can later be
-            extended with live weather services, GPS, cloud
-            databases and real-time routing.
-          </p>
+          <div className="col-md-6">
+
+            <div className="sdg-card sdg-11">
+
+              <div className="fs-1">
+                🏙️
+              </div>
+
+              <h4 className="fw-bold mt-2">
+                SDG 11
+              </h4>
+
+              <h6 className="fw-semibold">
+                Sustainable Cities and Communities
+              </h6>
+
+              <p className="text-muted mb-0">
+                FlowSense supports safer and more resilient
+                urban communities by making flood-risk
+                information easier to understand.
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="col-md-6">
+
+            <div className="sdg-card sdg-13">
+
+              <div className="fs-1">
+                🌍
+              </div>
+
+              <h4 className="fw-bold mt-2">
+                SDG 13
+              </h4>
+
+              <h6 className="fw-semibold">
+                Climate Action
+              </h6>
+
+              <p className="text-muted mb-0">
+                FlowSense demonstrates how digital
+                technology can support community response
+                to climate-related rainfall and flooding.
+
+              </p>
+
+            </div>
+
+          </div>
 
         </div>
 
-        <div className="mt-10 pb-8 text-center text-sm text-slate-400">
-          FlowSense • Micro-Project • SDG 11 + SDG 13
+
+        {/* Motto */}
+        <div className="text-center mt-5">
+
+          <div className="quote-box">
+
+            <p className="mb-0">
+              “Don't just predict rain.
+              Predict where rain becomes a problem.”
+            </p>
+
+          </div>
+
         </div>
 
       </div>
-    </main>
+
+    </div>
   );
 }
 

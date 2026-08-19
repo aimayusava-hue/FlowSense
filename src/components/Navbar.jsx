@@ -1,126 +1,118 @@
-import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
-
-function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+function Navbar({ currentPage, setCurrentPage }) {
   const navItems = [
     {
-      name: "Dashboard",
-      path: "/",
+      id: "dashboard",
+      label: "Dashboard",
+      icon: "🏠",
     },
     {
-      name: "Report Flooding",
-      path: "/report",
+      id: "report",
+      label: "Report Flooding",
+      icon: "📝",
     },
     {
-      name: "Safe Routes",
-      path: "/routes",
+      id: "map",
+      label: "Risk Map",
+      icon: "🗺️",
     },
     {
-      name: "About",
-      path: "/about",
+      id: "routes",
+      label: "Safe Routes",
+      icon: "🛣️",
+    },
+    {
+      id: "about",
+      label: "About",
+      icon: "ℹ️",
     },
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <nav className="navbar navbar-expand-lg flowsense-navbar">
+      <div className="container">
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-
-        <Link
-          to="/"
-          onClick={() => setMenuOpen(false)}
-          className="group"
+        {/* Brand */}
+        <button
+          className="navbar-brand flowsense-brand"
+          onClick={() =>
+            setCurrentPage("dashboard")
+          }
         >
-          <div className="flex items-center gap-2">
+          <span className="brand-icon">
+            🌧️
+          </span>
 
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-slate-900 text-xl transition group-hover:scale-105">
-              🌧️
-            </div>
+          <span>
+            <strong>
+              FlowSense
+            </strong>
 
-            <div>
-              <p className="text-lg font-black tracking-tight text-slate-900">
-                FlowSense
-              </p>
-
-              <p className="hidden text-[10px] font-semibold uppercase tracking-wider text-slate-400 sm:block">
-                Urban Flood Intelligence
-              </p>
-            </div>
-
-          </div>
-        </Link>
-
-        {/* Desktop */}
-        <div className="hidden items-center gap-1 md:flex">
-
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/"}
-              className={({ isActive }) =>
-                `rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                  isActive
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                }`
-              }
-            >
-              {item.name}
-            </NavLink>
-          ))}
-
-        </div>
-
-        {/* Report button */}
-        <Link
-          to="/report"
-          className="hidden rounded-xl bg-red-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-600 sm:block"
-        >
-          🚨 Report
-        </Link>
+            <small>
+              Urban Flood Intelligence
+            </small>
+          </span>
+        </button>
 
         {/* Mobile button */}
         <button
-          onClick={() => setMenuOpen((value) => !value)}
-          className="rounded-xl border border-slate-200 p-2 md:hidden"
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#flowsenseNavbar"
+          aria-controls="flowsenseNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
         >
-          {menuOpen ? "✕" : "☰"}
+          <span className="navbar-toggler-icon"></span>
         </button>
 
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="border-t border-slate-100 bg-white px-4 py-4 md:hidden">
-
-          <div className="space-y-1">
+        {/* Navigation */}
+        <div
+          className="collapse navbar-collapse"
+          id="flowsenseNavbar"
+        >
+          <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-1">
 
             {navItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === "/"}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-xl px-4 py-3 text-sm font-semibold ${
-                    isActive
-                      ? "bg-blue-50 text-blue-700"
-                      : "text-slate-600 hover:bg-slate-50"
-                  }`
-                }
+              <li
+                className="nav-item"
+                key={item.id}
               >
-                {item.name}
-              </NavLink>
+                <button
+                  onClick={() =>
+                    setCurrentPage(item.id)
+                  }
+                  className={`nav-link flowsense-nav-link ${
+                    currentPage === item.id
+                      ? "active"
+                      : ""
+                  }`}
+                >
+                  <span>
+                    {item.icon}
+                  </span>
+
+                  {item.label}
+                </button>
+              </li>
             ))}
 
-          </div>
+            {/* Report shortcut */}
+            <li className="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <button
+                onClick={() =>
+                  setCurrentPage("report")
+                }
+                className="btn btn-danger flowsense-report-btn"
+              >
+                🚨 Report
+              </button>
+            </li>
 
+          </ul>
         </div>
-      )}
 
+      </div>
     </nav>
   );
 }
